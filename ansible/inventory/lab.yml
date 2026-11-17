@@ -1,0 +1,14 @@
+all:
+  children:
+    controlplane:
+      hosts:
+        k8s-cp-01:
+          node_type: control_plane
+
+    workers:
+      hosts:
+        k8s-worker-01:
+          node_type: worker
+
+        k8s-worker-02:
+          node_type: worker
