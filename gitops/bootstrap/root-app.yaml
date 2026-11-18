@@ -7,7 +7,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/LRRashkov22/azure-devops-lab-Infra.git
+    repoURL: git@github.com:LRRashkov22/azure-devops-lab-Infra.git
     targetRevision: main
     path: gitops/apps
 
