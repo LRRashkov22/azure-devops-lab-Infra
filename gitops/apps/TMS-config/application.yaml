@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: git@github.com:LRRashkov22/azure-devops-lab-Infra.git
     targetRevision: main
-    path: gitops/platform/task-management/config
+    path: gitops/platform/task-management/manifests
   destination:
     server: https://kubernetes.default.svc
     namespace: task-management
