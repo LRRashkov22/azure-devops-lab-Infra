@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: task-management-system
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:LRRashkov22/azure-devops-lab-Infra.git
+    targetRevision: main
+    path: gitops/platform/task-management/config
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: task-management
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

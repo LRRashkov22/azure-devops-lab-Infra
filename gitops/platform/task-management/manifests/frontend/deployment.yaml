@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: tms-frontend
+  name: tms-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tms-frontend
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: tms-frontend
+    spec:
+      containers:
+      - image: task-management-client:local
+        name: task-management-client
+        resources: {}
+status: {}
