@@ -18,5 +18,15 @@ spec:
       containers:
       - image: ghcr.io/lrrashkov22/task-management-api:latest
         name: task-management-api
+        
+        volumeMounts:
+        - name: env-file
+          mountPath: /app/.env
+          subPath: .env
+
+      volumes:
+      - name: env-file
+        secret:
+          secretName: tms-backend-env
         resources: {}
 status: {}
