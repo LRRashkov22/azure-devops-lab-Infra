@@ -12,7 +12,7 @@ variable "vnet_addresses_space" {
   type = list(string)
 }
 
-variable "management_subnet" {
+variable "gateway_subnet" {
   type = list(string)
 }
 

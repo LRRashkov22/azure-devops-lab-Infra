@@ -3,27 +3,14 @@ resource "azurerm_resource_group" "main" {
   location = var.location
 }
 
-resource "azurerm_virtual_network" "main" {
-  name                = "vnet-devops-lab"
-  location            = azurerm_resource_group.main.location
-  resource_group_name = azurerm_resource_group.main.name
-  address_space       = var.vnet_addresses_space #Assign VNET scope
-}
+module "network" {
+  source = "./modules/network"
 
-resource "azurerm_subnet" "management" {
-
-  name                 = "management-subnet"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = var.management_subnet
-}
-
-resource "azurerm_subnet" "kubernetes" {
-
-  name                 = "kubernetes-subnet"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = var.kubernetes_subnet
+  root_resource_group_location = azurerm_resource_group.main.location
+  root_resource_group_name     = azurerm_resource_group.main.name
+  vnet_address_space           = var.vnet_addresses_space #Assign VNET scope
+  k8s_subnet_prefix            = var.kubernetes_subnet
+  gateway_subnet_prefix        = var.gateway_subnet
 }
 
 module "security" {
@@ -35,7 +22,7 @@ module "security" {
 }
 
 resource "azurerm_subnet_network_security_group_association" "kubernetes" {
-  subnet_id = azurerm_subnet.kubernetes.id
+  subnet_id = module.network.kubernetes_subnet_id
 
   network_security_group_id = (
     module.security.nsg_id
@@ -46,11 +33,12 @@ resource "azurerm_subnet_network_security_group_association" "kubernetes" {
 module "control_plane" {
   source = "./modules/virtual-machine"
 
-  vm_name             = "k8s-cp-01"
-  location            = var.location
-  resource_group_name = azurerm_resource_group.main.name
-  subnet_id           = azurerm_subnet.kubernetes.id
+  vm_name              = "k8s-cp-01"
+  location             = var.location
+  resource_group_name  = azurerm_resource_group.main.name
+  subnet_id            = module.network.kubernetes_subnet_id
 
+  private_ip_address   = "10.10.10.5"
   admin_ssh_public_key = var.admin_ssh_public_key
   create_public_ip     = true
 }
@@ -58,11 +46,12 @@ module "control_plane" {
 module "worker_01" {
   source = "./modules/virtual-machine"
 
-  vm_name             = "k8s-worker-01"
-  location            = var.location
-  resource_group_name = azurerm_resource_group.main.name
-  subnet_id           = azurerm_subnet.kubernetes.id
-
+  vm_name              = "k8s-worker-01"
+  location             = var.location
+  resource_group_name  = azurerm_resource_group.main.name
+  subnet_id            = module.network.kubernetes_subnet_id
+  
+  private_ip_address   = "10.10.10.4"
   admin_ssh_public_key = var.admin_ssh_public_key
 }
 
@@ -72,7 +61,23 @@ module "worker_02" {
   vm_name             = "k8s-worker-02"
   location            = var.location
   resource_group_name = azurerm_resource_group.main.name
-  subnet_id           = azurerm_subnet.kubernetes.id
+  subnet_id           = module.network.kubernetes_subnet_id
 
+  private_ip_address   = "10.10.10.6"
   admin_ssh_public_key = var.admin_ssh_public_key
+}
+
+moved {
+  from = azurerm_virtual_network.main
+  to   = module.network.azurerm_virtual_network.main
+}
+
+moved {
+  from = azurerm_subnet.management
+  to   = module.network.azurerm_subnet.management
+}
+
+moved {
+  from = azurerm_subnet.kubernetes
+  to   = module.network.azurerm_subnet.kubernetes
 }

@@ -32,3 +32,8 @@ variable "create_public_ip" {
   type    = bool
   default = false
 }
+
+variable "private_ip_address" {
+  description = "Static private IP address assigned to the VM NIC"
+  type        = string
+}

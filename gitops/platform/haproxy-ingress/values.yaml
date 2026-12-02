@@ -1,0 +1,18 @@
+controller:
+  kind: Deployment
+
+  replicaCount: 1
+
+  ingressClass: haproxy
+
+  ingressClassResource:
+    enabled: true
+    name: haproxy
+    controllerClass: haproxy.org/ingress-controller
+    default: false
+
+  service:
+    type: NodePort
+
+  publishService:
+    enabled: true
