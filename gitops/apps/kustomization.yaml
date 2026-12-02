@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - argocd-config/application.yaml
   - TMS-config/application.yaml
+  - haproxy-config/application.yaml
