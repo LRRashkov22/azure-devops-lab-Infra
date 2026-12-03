@@ -12,7 +12,16 @@ controller:
     default: false
 
   service:
+    enabled: true
     type: NodePort
+
+    nodePorts:
+      http: 31080
+      https: 31443
+                         # 31080 / 31443 -> 80/443 -> HAProxy pod
+    ports:
+      http: 80
+      https: 443
 
   publishService:
     enabled: true
