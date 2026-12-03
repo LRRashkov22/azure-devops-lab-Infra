@@ -64,39 +64,39 @@ resource "azurerm_network_security_group" "Kubernetes_NSG" {
   }
 
   security_rule {
-   name                       = "Allow_SSH_From_Control_Plane"
-   priority                   = 150
-   direction                  = "Inbound"
-   access                     = "Allow"
-   protocol                   = "Tcp"
-   source_port_range          = "*"
-   destination_port_range     = "22"
-   source_address_prefix      = "10.10.10.5/32"
-   destination_address_prefix = "10.10.10.0/24"
+    name                       = "Allow_SSH_From_Control_Plane"
+    priority                   = 150
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefix      = "10.10.10.5/32"
+    destination_address_prefix = "10.10.10.0/24"
   }
 
   security_rule {
-   name                        = "Allow_Azure_LoadBalancer_Health_Probes"
-   priority                    = 160
-   direction                   = "Inbound"
-   access                      = "Allow"
-   protocol                    = "Tcp"
-   source_port_range           = "*"
-   destination_port_ranges     = ["31080", "31443"]
-   source_address_prefix       = "AzureLoadBalancer"
-   destination_address_prefix  = "*"
+    name                       = "Allow_Azure_LoadBalancer_Health_Probes"
+    priority                   = 160
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_ranges    = ["31080", "31443"]
+    source_address_prefix      = "AzureLoadBalancer"
+    destination_address_prefix = "*"
   }
 
   security_rule {
-   name                       = "Allow_Internet_to_Workers"
-   priority                   = 170
-   direction                  = "Inbound"
-   access                     = "Allow"
-   protocol                   = "Tcp"
-   source_port_range          = "*"
-   destination_port_ranges     = ["31080", "31443"]
-   source_address_prefix      = "Internet"
-   destination_address_prefix = "*"
+    name                       = "Allow_Internet_to_Workers"
+    priority                   = 170
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_ranges    = ["31080", "31443"]
+    source_address_prefix      = "Internet"
+    destination_address_prefix = "*"
   }
 
 }

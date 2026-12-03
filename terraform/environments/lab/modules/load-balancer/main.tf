@@ -3,8 +3,8 @@ resource "azurerm_public_ip" "ingress-IP" {
   location            = var.location
   resource_group_name = var.resource_group_name
 
-  allocation_method   = "Static"
-  sku                 = "Standard"  
+  allocation_method = "Static"
+  sku               = "Standard"
 }
 
 resource "azurerm_lb" "ingress-LB" {
@@ -13,15 +13,15 @@ resource "azurerm_lb" "ingress-LB" {
   resource_group_name = var.resource_group_name
   sku                 = "Standard"
 
-   frontend_ip_configuration {
+  frontend_ip_configuration {
     name                 = "public-frontend-LB"
     public_ip_address_id = azurerm_public_ip.ingress-IP.id
   }
 }
 
 resource "azurerm_lb_backend_address_pool" "workers" {
-  name                = "workers-pool"
-  loadbalancer_id     = azurerm_lb.ingress-LB.id
+  name            = "workers-pool"
+  loadbalancer_id = azurerm_lb.ingress-LB.id
 }
 
 resource "azurerm_network_interface_backend_address_pool_association" "workers" {
@@ -72,4 +72,17 @@ resource "azurerm_lb_rule" "https" {
   backend_port  = 31443
 
   disable_outbound_snat = true
+}
+
+resource "azurerm_lb_outbound_rule" "workers" {
+  name            = "workers-outbound"
+  loadbalancer_id = azurerm_lb.ingress-LB.id
+
+  protocol                 = "All"
+  backend_address_pool_id  = azurerm_lb_backend_address_pool.workers.id
+  allocated_outbound_ports = 1024
+
+  frontend_ip_configuration {
+    name = "public-frontend-LB"
+  }
 }

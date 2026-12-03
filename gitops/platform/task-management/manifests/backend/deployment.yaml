@@ -28,5 +28,4 @@ spec:
       - name: env-file
         secret:
           secretName: tms-backend-env
-        resources: {}
 status: {}
