@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tms-ingress
+spec:
+ ingressClassName: haproxy
+
+ rules:
+   - host: 68.210.224.56
+     http:
+      paths:
+       - path: /
+         pathType: Prefix
+         backend:
+           service:
+             name: tms-frontend
+             port: 
+              number: 80
+    
+       - path: /hubs
+         pathType: Prefix
+         backend:
+           service:
+             name: tms-backend
+             port: 
+              number: 80
+
+       - path: /api
+         pathType: Prefix
+         backend:
+           service:
+             name: tms-backend
+             port:
+              number: 80

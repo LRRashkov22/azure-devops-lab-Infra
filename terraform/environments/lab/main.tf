@@ -33,10 +33,10 @@ resource "azurerm_subnet_network_security_group_association" "kubernetes" {
 module "control_plane" {
   source = "./modules/virtual-machine"
 
-  vm_name              = "k8s-cp-01"
-  location             = var.location
-  resource_group_name  = azurerm_resource_group.main.name
-  subnet_id            = module.network.kubernetes_subnet_id
+  vm_name             = "k8s-cp-01"
+  location            = var.location
+  resource_group_name = azurerm_resource_group.main.name
+  subnet_id           = module.network.kubernetes_subnet_id
 
   private_ip_address   = "10.10.10.5"
   admin_ssh_public_key = var.admin_ssh_public_key
@@ -46,11 +46,11 @@ module "control_plane" {
 module "worker_01" {
   source = "./modules/virtual-machine"
 
-  vm_name              = "k8s-worker-01"
-  location             = var.location
-  resource_group_name  = azurerm_resource_group.main.name
-  subnet_id            = module.network.kubernetes_subnet_id
-  
+  vm_name             = "k8s-worker-01"
+  location            = var.location
+  resource_group_name = azurerm_resource_group.main.name
+  subnet_id           = module.network.kubernetes_subnet_id
+
   private_ip_address   = "10.10.10.4"
   admin_ssh_public_key = var.admin_ssh_public_key
 }
@@ -80,4 +80,17 @@ moved {
 moved {
   from = azurerm_subnet.kubernetes
   to   = module.network.azurerm_subnet.kubernetes
+}
+
+module "ingress_load_balancer" {
+  source = "./modules/load-balancer"
+
+  location            = var.location
+  resource_group_name = var.main_resource_group_name
+  subnet_id           = module.network.kubernetes_subnet_id
+
+  worker_nic_ids = {
+    worker-01 = module.worker_01.network-nic-id
+    worker-02 = module.worker_02.network-nic-id
+  }
 }
