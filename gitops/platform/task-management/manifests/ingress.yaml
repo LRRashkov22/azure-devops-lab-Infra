@@ -3,32 +3,30 @@ kind: Ingress
 metadata:
   name: tms-ingress
 spec:
- ingressClassName: haproxy
+  ingressClassName: haproxy
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tms-frontend
+                port:
+                  number: 80
 
- rules:
-   - host: 68.210.224.56
-     http:
-      paths:
-       - path: /
-         pathType: Prefix
-         backend:
-           service:
-             name: tms-frontend
-             port: 
-              number: 80
-    
-       - path: /hubs
-         pathType: Prefix
-         backend:
-           service:
-             name: tms-backend
-             port: 
-              number: 80
+          - path: /hubs
+            pathType: Prefix
+            backend:
+              service:
+                name: tms-backend
+                port:
+                  number: 80
 
-       - path: /api
-         pathType: Prefix
-         backend:
-           service:
-             name: tms-backend
-             port:
-              number: 80
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: tms-backend
+                port:
+                  number: 80
