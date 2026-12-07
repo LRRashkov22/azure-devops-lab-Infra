@@ -16,7 +16,7 @@ spec:
         app: tms-frontend
     spec:
       containers:
-      - image: ghcr.io/lrrashkov22/task-management-client:v2
+      - image: ghcr.io/lrrashkov22/tms-frontend:v2
         name: task-management-client
         resources: {}
 status: {}
