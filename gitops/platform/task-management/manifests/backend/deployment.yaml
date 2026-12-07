@@ -16,7 +16,7 @@ spec:
         app: tms-backend
     spec:
       containers:
-      - image: ghcr.io/lrrashkov22/tms-backend:f5b2ca584b0691d7e3d019179ef77470968d759b
+      - image: ghcr.io/lrrashkov22/tms-backend:ebdafadd28c5b15344f235ef4283fa1eaffcf4c0
         name: task-management-api
         
         volumeMounts:
