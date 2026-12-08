@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: haproxy-ingress
+  namespace: argocd
+
+spec:
+  project: default
+
+  sources:
+    - repoURL: https://haproxytech.github.io/helm-charts
+      chart: kubernetes-ingress
+      targetRevision: 1.58.1
+      helm:
+        releaseName: haproxy-ingress
+        valueFiles:
+          - $values/gitops/platform/haproxy-ingress/values.yaml
+
+    - repoURL: git@github.com:LRRashkov22/azure-devops-lab-Infra.git
+      targetRevision: main
+      ref: values
+      path: 
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: haproxy-controller
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true

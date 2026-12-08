@@ -5,7 +5,8 @@ metadata:
 spec:
   ingressClassName: haproxy
   rules:
-    - http:
+    - host: evianenergy.site
+      http:
         paths:
           - path: /
             pathType: Prefix
