@@ -1,0 +1,22 @@
+#apiVersion: projectcalico.org/v3
+#kind: GlobalNetworkPolicy
+#metadata:
+#  name: CHANGE_ME
+#
+#spec:
+#  selector: all()
+#
+#  types:
+#    - Ingress
+#    - Egress
+#
+#  ingress:
+#    - action: Allow
+#      source:
+#        selector: app == "SOURCE"
+#
+#  egress:
+#    - action: Allow
+#      destination:
+#        selector: app == "DESTINATION"
+#

@@ -1,0 +1,21 @@
+apiVersion: projectcalico.org/v3
+kind: NetworkPolicy
+metadata:
+  name: allow-haproxy-to-frontend
+  namespace: task-management
+
+spec:
+  selector: app == "tms-frontend"
+
+  types:
+    - Ingress
+
+  ingress:
+    - action: Allow
+      protocol: TCP
+      source:
+        namespaceSelector: kubernetes.io/metadata.name == "haproxy-controller"
+        selector: app.kubernetes.io/name == "kubernetes-ingress"
+      destination:
+        ports:
+          - 80

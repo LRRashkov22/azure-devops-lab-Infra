@@ -1,0 +1,16 @@
+apiVersion: projectcalico.org/v3
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: task-management
+spec:
+  selector: all()
+  types:
+    - Ingress
+    - Egress
+
+  ingress:
+    - action: Deny
+
+  egress:
+    - action: Deny

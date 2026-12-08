@@ -7,3 +7,4 @@ resources:
   - haproxy-config/application.yaml
   - cert-manager-config/application.yaml
   - cert-manager-config/cert-manager-issuers.yaml
+  - network-policies/application.yaml
