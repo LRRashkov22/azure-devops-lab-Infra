@@ -6,4 +6,4 @@ resources:
   - TMS-config/application.yaml
   - haproxy-config/application.yaml
   - cert-manager-config/application.yaml
-  - cert-manager-issuers.yaml
+  - cert-manager-config/cert-manager-issuers.yaml
