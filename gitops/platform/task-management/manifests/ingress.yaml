@@ -2,8 +2,14 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: tms-ingress
+  annotations:
+   cert-manager.io/cluster-issuer: letsencrypt-staging
 spec:
   ingressClassName: haproxy
+  tls:
+   - hosts:
+      - evianenergy.site
+     secretName: evianenergy-site-tls
   rules:
     - host: evianenergy.site
       http:
